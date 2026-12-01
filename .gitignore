@@ -1,0 +1,40 @@
+# ==========================================
+# 1. Modelos Treinados e Dados Pesados (IA)
+# ==========================================
+backend/modelo_salvo/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.zip
+
+# ==========================================
+# 2. Python / Backend (FastAPI)
+# ==========================================
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# ==========================================
+# 3. Node / Frontend (React + TypeScript + Vite)
+# ==========================================
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# ==========================================
+# 4. Variáveis de Ambiente, Logs e Editores
+# ==========================================
+.env
+.env.*
+*.log
+.DS_Store
+.vscode/
+.idea/

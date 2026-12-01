@@ -1,1 +1,0 @@
-# Análise Multiclasse de Emoções e Sofrimento Psíquico em Redes Sociais usando Transformers
