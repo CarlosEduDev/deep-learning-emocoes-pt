@@ -1,111 +1,80 @@
+/* Tokens e base. Substitui o index.css padrão do Vite. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --fonte-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --fonte-ui: "Hanken Grotesk", system-ui, "Segoe UI", sans-serif;
+
+  /* Neutros: todos puxam levemente para o verde-azulado (matiz 170–190) */
+  --papel: oklch(0.965 0.008 170);
+  --papel-2: oklch(0.93 0.011 170);
+  --tinta: oklch(0.27 0.025 190);
+  --suave: oklch(0.5 0.02 190);
+  --linha: oklch(0.86 0.012 170);
+
+  --acao: oklch(0.42 0.075 190);
+  --acao-hover: oklch(0.35 0.075 190);
+  --acao-texto: oklch(0.98 0.005 170);
+  --foco: oklch(0.55 0.13 250);
+
+  /* Luminosidade das cores de valência (mesma L e croma em todas = harmonia) */
+  --l-tom: 0.74;
+  --l-fundo: 0.945;
+  --l-tinta: 0.36;
+
+  --raio: 6px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+    --papel: oklch(0.22 0.012 190);
+    --papel-2: oklch(0.27 0.014 190);
+    --tinta: oklch(0.93 0.01 170);
+    --suave: oklch(0.72 0.02 180);
+    --linha: oklch(0.35 0.015 190);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --acao: oklch(0.8 0.08 185);
+    --acao-hover: oklch(0.87 0.08 185);
+    --acao-texto: oklch(0.2 0.02 190);
+
+    --l-tom: 0.72;
+    --l-fundo: 0.3;
+    --l-tinta: 0.9;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* Valência: só muda o matiz (h) e o croma (c). O resto é derivado. */
+[data-valencia] {
+  --h: 175;
+  --c: 0.02;
+  --tom: oklch(var(--l-tom) var(--c) var(--h));
+  --tom-fundo: oklch(var(--l-fundo) calc(var(--c) * 0.4) var(--h));
+  --tom-tinta: oklch(var(--l-tinta) calc(var(--c) * 0.8) var(--h));
+  --traco: oklch(0.3 calc(var(--c) * 0.8) var(--h));
 }
+[data-valencia="positiva"] { --h: 82;  --c: 0.11; }
+[data-valencia="negativa"] { --h: 22;  --c: 0.1; }
+[data-valencia="ambigua"]  { --h: 255; --c: 0.09; }
+[data-valencia="neutra"]   { --h: 175; --c: 0.025; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+#root { min-height: 100svh; display: flex; flex-direction: column; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+h1, h2, h3, p, ol, ul { margin: 0; }
+button, textarea { font: inherit; color: inherit; }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
