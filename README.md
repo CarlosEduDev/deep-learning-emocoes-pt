@@ -46,8 +46,6 @@ Este projeto foi desenvolvido para apresentação no **VI Seminários em Intelig
   <p><i>Ranking Top 5 de probabilidades do BERTimbau, alerta de distribuição dividida (&lt; 40%) e tabela comparativa com modelos clássicos.</i></p>
 </div>
 
-*(Nota: salve suas capturas de tela na pasta `docs/` com os nomes `tela-inicial.png` e `comparativo-modelos.png` para exibi-las automaticamente no GitHub).*
-
 ---
 
 ## Recursos da Interface
