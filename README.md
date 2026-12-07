@@ -14,11 +14,11 @@
   Aplicação web fullstack para reconhecimento de <b>28 categorias emocionais</b> em português, confrontando em tempo real o modelo Transformer <b>BERTimbau</b> com abordagens clássicas de Aprendizado de Máquina (<b>MLP</b> e <b>Naive Bayes</b>).
 </p>
 
-[Sobre o Projeto](#-sobre-o-projeto) •
-[Demonstração Visual](#-demonstração-visual) •
-[Arquitetura](#-arquitetura-do-sistema) •
-[Resultados](#-resultados-experimentais) •
-[Como Executar](#-como-executar-localmente)
+[Sobre o Projeto](# sobre-o-projeto) •
+[Demonstração Visual](# demonstração-visual) •
+[Arquitetura](# arquitetura-do-sistema) •
+[Resultados](# resultados-experimentais) •
+[Como Executar](# como-executar-localmente)
 
 </div>
 
